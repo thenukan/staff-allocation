@@ -47,7 +47,7 @@ export default function PatientManagement() {
       <div className="card">
         <h2>{editing ? 'Edit Patient' : 'Add New Patient'}</h2>
         <form onSubmit={handleSubmit} className="form-grid">
-          <input placeholder="SIN ID (e.g. P10099)" value={form.sin_id} onChange={e => setForm({ ...form, sin_id: e.target.value })} required disabled={!!editing} />
+          <input placeholder="SSN (e.g. P10099)" value={form.sin_id} onChange={e => setForm({ ...form, sin_id: e.target.value })} required disabled={!!editing} />
           <input placeholder="Full Name" value={form.full_name} onChange={e => setForm({ ...form, full_name: e.target.value })} required />
           <input placeholder="Date of Birth (YYYY-MM-DD)" value={form.date_of_birth} onChange={e => setForm({ ...form, date_of_birth: e.target.value })} />
           <input placeholder="Phone" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
@@ -66,7 +66,7 @@ export default function PatientManagement() {
         <h2>All Patients ({patients.length})</h2>
         <table className="table">
           <thead>
-            <tr><th>SIN ID</th><th>Name</th><th>DOB</th><th>Phone</th><th>Actions</th></tr>
+            <tr><th>SSN</th><th>Name</th><th>DOB</th><th>Phone</th><th>Actions</th></tr>
           </thead>
           <tbody>
             {patients.map(p => (

@@ -13,6 +13,7 @@ import PatientManagement from './pages/admin/PatientManagement'
 import TaskManagement   from './pages/admin/TaskManagement'
 import AlertsManagement from './pages/admin/AlertsManagement'
 import EngineControl    from './pages/admin/EngineControl'
+import ScheduleImport  from './pages/admin/ScheduleImport'
 
 // Staff pages
 import MySchedule from './pages/staff/MySchedule'
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/admin/tasks"      element={<ProtectedRoute allowedRoles={['admin']}><TaskManagement /></ProtectedRoute>} />
           <Route path="/admin/alerts"     element={<ProtectedRoute allowedRoles={['admin']}><AlertsManagement /></ProtectedRoute>} />
           <Route path="/admin/engine"     element={<ProtectedRoute allowedRoles={['admin']}><EngineControl /></ProtectedRoute>} />
+          <Route path="/admin/schedule-import" element={<ProtectedRoute allowedRoles={['admin']}><ScheduleImport /></ProtectedRoute>} />
 
           {/* ── STAFF routes ── */}
           <Route path="/staff/schedule" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><MySchedule /></ProtectedRoute>} />

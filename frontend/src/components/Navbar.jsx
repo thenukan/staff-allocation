@@ -27,6 +27,7 @@ export default function Navbar() {
             <Link to="/admin/assignments">Assignments</Link>
             <Link to="/admin/alerts">Alerts</Link>
             <Link to="/admin/engine">Engine</Link>
+            <Link to="/admin/schedule-import">Schedule Import</Link>
           </>
         )}
 

@@ -55,7 +55,7 @@ export default function EngineControl() {
           <h3 style={{ marginTop: 24 }}>Details</h3>
           <table className="table">
             <thead>
-              <tr><th>Task ID</th><th>Type</th><th>Priority</th><th>Mode</th><th>Status</th><th>Assigned To</th><th>Time</th></tr>
+              <tr><th>Task ID</th><th>Type</th><th>Priority</th><th>Mode</th><th>Status</th><th>Assigned To</th><th>Match</th><th>Time</th></tr>
             </thead>
             <tbody>
               {result.details.map((d, i) => (
@@ -70,6 +70,13 @@ export default function EngineControl() {
                       : <span className="badge-danger">⚠️ Alert: {d.reason}</span>}
                   </td>
                   <td>{d.staff_name || '—'}</td>
+                  <td>
+                    {d.match_score != null
+                      ? <span title={d.match_reason || ''} style={{ cursor: 'help' }}>
+                          {d.match_score >= 70 ? '🟢' : d.match_score >= 40 ? '🟡' : '🔴'} {d.match_score}%
+                        </span>
+                      : '—'}
+                  </td>
                   <td>{d.scheduled_start ? `${d.scheduled_start} → ${d.scheduled_end}` : '—'}</td>
                 </tr>
               ))}
